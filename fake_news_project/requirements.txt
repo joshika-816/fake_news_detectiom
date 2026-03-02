@@ -1,0 +1,11 @@
+flask
+pandas
+scikit-learn
+requests
+beautifulsoup4
+pillow
+pytesseract
+newspaper3k
+lxml
+transformers
+torch

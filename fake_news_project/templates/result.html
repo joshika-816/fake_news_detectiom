@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .result {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .bar {
+            width: 100%;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .fill {
+            height: 20px;
+            width: 0%;
+            background: #4CAF50;
+            transition: width 1s ease;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Prediction Result</h2>
+
+    <div class="result">{{ result }}</div>
+
+    <p>Confidence Score</p>
+    <div class="bar">
+        <div class="fill" id="confidenceBar"></div>
+    </div>
+    <p id="confidenceText">{{ confidence }}%</p>
+
+    <a href="/dashboard">Check Another News</a>
+</div>
+
+<script>
+    // Safely get the confidence value from Jinja, ensure it's a number and clamp 0-100
+    const rawConfidence = {{ confidence | tojson }};
+    const confidence = Math.max(0, Math.min(100, Number(rawConfidence) || 0));
+    const bar = document.getElementById("confidenceBar");
+    const text = document.getElementById("confidenceText");
+    if (bar) bar.style.width = confidence + "%";
+    if (text) text.textContent = confidence + "%";
+</script>
+
+</body>
+</html>
